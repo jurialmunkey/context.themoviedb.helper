@@ -30,23 +30,23 @@
                 </item>
                 <item library="context.py" args="modify_identifier">
                     <label>$ADDON[context.themoviedb.helper 32001]</label>
-                    <visible>[Skin.HasSetting(TMDbHelper.Service)]</visible>
+                    <visible>[Skin.HasSetting(TMDbHelper.Service)] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="revoke_trakt">
                     <label>$ADDON[context.themoviedb.helper 32002]</label>
-                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="invalidate_trakt_sync">
                     <label>$ADDON[context.themoviedb.helper 32003]</label>
-                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="authenticate_trakt">
                     <label>$ADDON[context.themoviedb.helper 32004]</label>
-                    <visible>[String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))]</visible>
+                    <visible>[String.IsEmpty(Window(Home).Property(TMDbHelper.TraktIsAuth))] + String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
                 <item library="context.py" args="open_settings">
                     <label>$LOCALIZE[5]</label>
-                    <visible>True</visible>
+                    <visible>String.IsEmpty(ListItem.Property(hide_tmdbhelper_contextmenu))</visible>
                 </item>
             </menu>
         </menu>
